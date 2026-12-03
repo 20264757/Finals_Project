@@ -2,7 +2,7 @@
    All reads/writes go through window.CC so the storage can later be swapped
    (e.g. for Supabase) by replacing this one file. */
 (function () {
-  var KEY = 'carecircle:v1', SESSION = 'carecircle:session';
+  var KEY = 'carecircle:v2', SESSION = 'carecircle:session';
   var M = 60000, H = 3600000, D = 86400000, now = Date.now();
   var memory = null; // fallback if localStorage is blocked
 
@@ -27,11 +27,11 @@
             'I offer peer support and practical guidance. We can start wherever you are, with no pressure to have everything figured out.'], shares: SHARES };
   }
   var ADVOCATES = [
-    adv('avery-morgan', 'Avery Morgan', 'Lupus & everyday advocacy', 'CareBridge Network', 'Lupus', ['English', 'Spanish'], 'Finding words for fatigue, preparing for appointments and asking for support.', ['Living with lupus', 'Fatigue & pacing', 'Appointment preparation', 'Self-advocacy', 'Everyday support']),
-    adv('samira-patel', 'Samira Patel', 'Crohn\u2019s & colitis', 'OpenPath Advocacy', 'Crohn\u2019s & colitis', ['English', 'Hindi'], 'Support with appointments, everyday adjustments and navigating life with IBD.', ['Appointment preparation', 'Everyday adjustments', 'Talking to family']),
-    adv('daniel-brooks', 'Daniel Brooks', 'Long COVID', 'CareBridge Network', 'Long COVID', ['English'], 'Making space for pacing, communicating changing needs and finding resources.', ['Pacing', 'Communicating needs', 'Finding resources']),
-    adv('elena-rivera', 'Elena Rivera', 'Multiple sclerosis', 'Everyday Access Collective', 'Multiple sclerosis', ['English', 'Spanish'], 'Practical support for accessibility, work conversations and living with MS.', ['Accessibility', 'Work conversations', 'Everyday support']),
-    adv('jamie-chen', 'Jamie Chen', 'Lupus & care navigation', 'OpenPath Advocacy', 'Lupus', ['English', 'Mandarin'], 'Organizing questions and helping you feel more heard in your care journey.', ['Care navigation', 'Organizing questions', 'Self-advocacy']),
+    adv('avery-morgan', 'Avery Morgan', 'Fibromyalgia & everyday advocacy', 'CareBridge Network', 'Fibromyalgia', ['English', 'Spanish'], 'Finding words for fatigue, preparing for appointments and asking for support.', ['Living with fibromyalgia', 'Fatigue & pacing', 'Appointment preparation', 'Self-advocacy', 'Everyday support']),
+    adv('samira-patel', 'Samira Patel', 'Endometriosis & women\u2019s health', 'OpenPath Advocacy', 'Endometriosis', ['English', 'Hindi'], 'Support with appointments, everyday adjustments and navigating life with endometriosis.', ['Appointment preparation', 'Everyday adjustments', 'Talking to family']),
+    adv('daniel-brooks', 'Daniel Brooks', 'ME/CFS & pacing', 'CareBridge Network', 'ME/CFS', ['English'], 'Making space for pacing, communicating changing needs and finding resources.', ['Pacing', 'Communicating needs', 'Finding resources']),
+    adv('elena-rivera', 'Elena Rivera', 'Parkinson\u2019s disease', 'Everyday Access Collective', 'Parkinson\u2019s disease', ['English', 'Spanish'], 'Practical support for accessibility, work conversations and living with Parkinson\u2019s.', ['Accessibility', 'Work conversations', 'Everyday support']),
+    adv('jamie-chen', 'Jamie Chen', 'Fibromyalgia & care navigation', 'OpenPath Advocacy', 'Fibromyalgia', ['English', 'Mandarin'], 'Organizing questions and helping you feel more heard in your care journey.', ['Care navigation', 'Organizing questions', 'Self-advocacy']),
     adv('maya-lewis', 'Maya Lewis', 'Chronic illness & support', 'Everyday Access Collective', 'Living with chronic illness', ['English', 'French'], 'Finding community, setting boundaries and building a circle of support.', ['Finding community', 'Setting boundaries', 'Everyday support'])
   ];
 
@@ -56,40 +56,40 @@
 
   function seed() {
     var forums = [
-      { id: 'lupus', name: 'Lupus', cat: 'Autoimmune', desc: 'Find understanding through flares, fatigue and everyday life.', members: 2480, active: now - 12 * M },
-      { id: 'crohns-colitis', name: 'Crohn\u2019s & colitis', cat: 'Digestive health', desc: 'A place for the questions you don\u2019t have to explain.', members: 1920, active: now - 28 * M },
-      { id: 'long-covid', name: 'Long COVID', cat: 'Post-viral', desc: 'Share pacing strategies and navigate the unknown together.', members: 3150, active: now - 5 * M },
-      { id: 'ms', name: 'Multiple sclerosis', cat: 'Neurological', desc: 'Connect over changing symptoms, care and small wins.', members: 2160, active: now - 42 * M },
-      { id: 'rare', name: 'Rare conditions', cat: 'Rare illnesses', desc: 'Your condition may be rare. Your need for connection isn\u2019t.', members: 1340, active: now - H },
-      { id: 'chronic', name: 'Living with chronic illness', cat: 'Everyday life', desc: 'Everyday support, whatever your diagnosis looks like.', members: 4820, active: now - 8 * M }
+      { id: 'fibromyalgia', name: 'Fibromyalgia', cat: 'Chronic pain', desc: 'Find understanding on the high-pain days and the quiet ones.', members: 2915, active: now - 12 * M },
+      { id: 'endometriosis', name: 'Endometriosis', cat: 'Women\u2019s health', desc: 'Talk about pain, pacing and being believed.', members: 1736, active: now - 28 * M },
+      { id: 'me-cfs', name: 'ME/CFS', cat: 'Energy & fatigue', desc: 'Share pacing strategies and rest without the guilt.', members: 2274, active: now - 5 * M },
+      { id: 'parkinsons', name: 'Parkinson\u2019s disease', cat: 'Neurological', desc: 'Connect over movement, routines and the small wins.', members: 1483, active: now - 42 * M },
+      { id: 'eds', name: 'Ehlers-Danlos syndrome', cat: 'Rare illnesses', desc: 'A rare condition doesn\u2019t mean a rare need for connection.', members: 1247, active: now - H },
+      { id: 'everyday', name: 'Life with a long-term condition', cat: 'Everyday life', desc: 'Practical support, whatever your diagnosis looks like.', members: 4268, active: now - 8 * M }
     ];
     var users = {
       'Rowan': { role: 'moderator', label: 'Community team' },
-      'Avery Morgan': { role: 'advocate', label: 'Lupus advocate, CareBridge Network' }
+      'Avery Morgan': { role: 'advocate', label: 'Fibromyalgia advocate, CareBridge Network' }
     };
     function r(id, author, ago, body, base) { return { id: id, author: author, ts: now - ago, body: body, helpBase: base, helpers: [] }; }
     var threads = [
-      { id: 't1', forum: 'lupus', pinned: true, author: 'Rowan', ts: now - 2 * D, title: 'Welcome to the Lupus circle: start here',
+      { id: 't1', forum: 'fibromyalgia', pinned: true, author: 'Rowan', ts: now - 2 * D, title: 'Welcome to the Fibromyalgia circle: start here',
         body: 'A few gentle guidelines to help everyone feel safe, heard and supported.\n\nShare experiences, not prescriptions. Protect your own and others\u2019 privacy. Report anything that doesn\u2019t feel safe.',
         tags: ['Community guide'], helpBase: 24, helpers: [], replies: [] },
-      { id: 't2', forum: 'lupus', author: 'CedarMoon', ts: now - 12 * M, title: 'How do you explain fatigue to people who can\u2019t see it?',
-        body: 'I\u2019m looking for simple ways to describe the difference between tiredness and lupus fatigue. Even after resting, I sometimes don\u2019t have the energy for plans I was looking forward to.\n\nWhen friends say \u201cwe all get tired,\u201d I\u2019m not sure what to say. What words or examples have helped you feel understood?',
+      { id: 't2', forum: 'fibromyalgia', author: 'CedarMoon', ts: now - 12 * M, title: 'How do you explain fatigue to people who can\u2019t see it?',
+        body: 'I\u2019m looking for simple ways to describe the difference between tiredness and fibromyalgia fatigue. Even after resting, I sometimes don\u2019t have the energy for plans I was looking forward to.\n\nWhen friends say \u201cwe all get tired,\u201d I\u2019m not sure what to say. What words or examples have helped you feel understood?',
         tags: ['Daily life'], helpBase: 24, helpers: [], replies: [
           r('r1', 'QuietFern', 10 * M, 'I say my energy is like a phone battery that starts the day partly charged. Rest helps, but it doesn\u2019t always bring it back to full. It also helps to be specific: \u201cI\u2019d love to see you, but a short visit at home works better today.\u201d', 12),
           r('r2', 'Avery Morgan', 7 * M, 'You don\u2019t have to prove your fatigue for it to be real. Some people find it useful to say: \u201cThis isn\u2019t just feeling sleepy. It affects what my body can do, and rest doesn\u2019t always reset it.\u201d\n\nYou could share one example and one thing that would help, like flexible plans.', 18),
           r('r3', 'Rowan', 4 * M, 'Thank you for making space for each other\u2019s experiences. Please keep suggestions personal rather than medical. If fatigue is new or changing, your care team is the right place to discuss it.', 6)
         ] },
-      { id: 't3', forum: 'lupus', author: 'Avery Morgan', ts: now - 38 * M, title: 'What helps you prepare for a rheumatology appointment?',
+      { id: 't3', forum: 'fibromyalgia', author: 'Avery Morgan', ts: now - 38 * M, title: 'What helps you prepare for a specialist appointment?',
         body: 'Let\u2019s share the lists, questions and little routines that help us feel more prepared.', tags: ['Appointments'], helpBase: 9, helpers: [], replies: [] },
-      { id: 't4', forum: 'lupus', author: 'QuietFern', ts: now - H, title: 'A small win: I made space for rest this weekend',
+      { id: 't4', forum: 'fibromyalgia', author: 'QuietFern', ts: now - H, title: 'A small win: I made space for rest this weekend',
         body: 'Saying no wasn\u2019t easy, but I\u2019m learning that rest counts as a plan too.', tags: ['Small wins'], helpBase: 14, helpers: [], replies: [] },
-      { id: 't5', forum: 'lupus', author: 'MapleSky', ts: now - 2 * H, title: 'Sun-sensitive days: what\u2019s in your everyday bag?',
-        body: 'Would love to hear your practical routines for getting out on brighter days.', tags: ['Living with lupus'], helpBase: 5, helpers: [], replies: [] },
-      { id: 't6', forum: 'lupus', author: 'RiverLight', ts: now - 3 * H, title: 'New here and taking it one day at a time',
+      { id: 't5', forum: 'fibromyalgia', author: 'MapleSky', ts: now - 2 * H, title: 'Weather-sensitive days: what\u2019s in your everyday bag?',
+        body: 'Would love to hear your practical routines for getting out on harder weather days.', tags: ['Living with fibromyalgia'], helpBase: 5, helpers: [], replies: [] },
+      { id: 't6', forum: 'fibromyalgia', author: 'RiverLight', ts: now - 3 * H, title: 'New here and taking it one day at a time',
         body: 'Recently diagnosed and mostly reading for now. It\u2019s good to know this space exists.', tags: ['Introductions'], helpBase: 11, helpers: [], replies: [] },
-      { id: 't7', forum: 'long-covid', author: 'PaceKeeper', ts: now - 20 * M, title: 'Pacing on a busy week',
+      { id: 't7', forum: 'me-cfs', author: 'PaceKeeper', ts: now - 20 * M, title: 'Pacing on a busy week',
         body: 'How do you decide what to drop when your energy dips mid-week?', tags: ['Pacing'], helpBase: 3, helpers: [], replies: [] },
-      { id: 't8', forum: 'chronic', author: 'LanternLight', ts: now - 15 * M, title: 'Asking for help without over-explaining',
+      { id: 't8', forum: 'everyday', author: 'LanternLight', ts: now - 15 * M, title: 'Asking for help without over-explaining',
         body: 'What phrases help you ask for support at work or home?', tags: ['Daily life'], helpBase: 4, helpers: [], replies: [] }
     ];
     var members = [
@@ -99,9 +99,9 @@
     ];
     var accounts = { 'Rowan': { email: 'rowan@example.com', pw: hash('carecircle-mod') }, 'CedarMoon': { email: 'cedarmoon@example.com', pw: hash('carecircle-demo') } };
     var reports = [
-      { id: 'rep1', thread: null, item: null, author: 'RiverStone', where: 'Lupus \u00b7 Treatment experiences', excerpt: 'This supplement means you can stop your prescribed medication.', reason: 'Medical misinformation', count: 3, ts: now - 14 * M, status: 'open', detail: 'Reported for advice to discontinue treatment. No action taken yet.' },
-      { id: 'rep2', thread: null, item: null, author: 'BrightPath', where: 'Long COVID \u00b7 Daily life', excerpt: 'Message me to buy my recovery programme\u2014guaranteed results.', reason: 'Promotional content', count: 2, ts: now - 32 * M, status: 'open', detail: 'Reported for commercial promotion and unsupported health claims.' },
-      { id: 'rep3', thread: null, item: null, author: 'OakLeaf', where: 'Crohn\u2019s & colitis \u00b7 Support', excerpt: 'You\u2019re not trying hard enough if you still feel that way.', reason: 'Unkind or disrespectful', count: 1, ts: now - 51 * M, status: 'open', detail: 'Reported for dismissive language directed at another member.' }
+      { id: 'rep1', thread: null, item: null, author: 'RiverStone', where: 'Fibromyalgia \u00b7 Treatment experiences', excerpt: 'This supplement means you can stop your prescribed medication.', reason: 'Medical misinformation', count: 3, ts: now - 14 * M, status: 'open', detail: 'Reported for advice to discontinue treatment. No action taken yet.' },
+      { id: 'rep2', thread: null, item: null, author: 'BrightPath', where: 'ME/CFS \u00b7 Daily life', excerpt: 'Message me to buy my recovery programme\u2014guaranteed results.', reason: 'Promotional content', count: 2, ts: now - 32 * M, status: 'open', detail: 'Reported for commercial promotion and unsupported health claims.' },
+      { id: 'rep3', thread: null, item: null, author: 'OakLeaf', where: 'Endometriosis \u00b7 Support', excerpt: 'You\u2019re not trying hard enough if you still feel that way.', reason: 'Unkind or disrespectful', count: 1, ts: now - 51 * M, status: 'open', detail: 'Reported for dismissive language directed at another member.' }
     ];
     return { forums: forums, users: users, threads: threads, reports: reports, draft: null, seq: 100, members: members, accounts: accounts, settings: {}, messages: [], log: [] };
   }
