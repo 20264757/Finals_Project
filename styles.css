@@ -32,7 +32,7 @@ a:hover{color:var(--teal-dark)}
 .nav a:hover{color:var(--teal)}
 .nav a[aria-current="page"]{color:var(--teal);border-bottom-color:var(--teal)}
 .tools{display:flex;align-items:center;gap:.75rem}
-.menu-btn{display:none}
+.btn.menu-btn{display:none}
 .avatar{width:36px;height:36px;border-radius:50%;background:var(--pale);color:var(--teal-dark);display:inline-grid;place-items:center;font-weight:700;font-size:.875rem;flex:none}
 .avatar.coral{background:#FBE3DD;color:var(--coral-dark)}
 
@@ -93,7 +93,7 @@ button.chip[aria-pressed="true"]{background:var(--teal-dark);color:#fff}
 /* forms */
 label,.label{display:block;font-weight:600;font-size:1rem;margin-bottom:.35rem}
 .help{font-size:.875rem;color:var(--muted);margin:.35rem 0 1rem}
-input[type=text],input[type=search],select,textarea{width:100%;min-height:48px;font:1rem var(--font);color:var(--text);padding:.7rem .9rem;border:1.5px solid #8AA3A4;border-radius:var(--radius);background:#fff}
+input[type=text],input[type=search],input[type=email],input[type=password],select,textarea{width:100%;min-height:48px;font:1rem var(--font);color:var(--text);padding:.7rem .9rem;border:1.5px solid #8AA3A4;border-radius:var(--radius);background:#fff}
 textarea{min-height:180px;resize:vertical}
 .field-error{color:var(--coral-dark);font-size:.9rem;font-weight:600;margin:.35rem 0 1rem}
 .switch-row{display:flex;justify-content:space-between;gap:1rem;align-items:center;padding:1rem 0;border-top:1px solid var(--line)}
@@ -125,7 +125,7 @@ dialog::backdrop{background:rgba(20,40,41,.55)}
 @media(max-width:640px){
   h1{font-size:2rem}h2{font-size:1.5rem}
   .grid,.grid.four,.steps{grid-template-columns:1fr}
-  .menu-btn{display:inline-flex;margin-left:auto}
+  .btn.menu-btn{display:inline-flex;margin-left:auto}
   .nav{display:none;flex-direction:column;gap:0;width:100%;margin:0;order:5}
   .nav.open{display:flex}
   .nav a{padding:.8rem 0;border-bottom:1px solid var(--line)}
@@ -139,3 +139,5 @@ dialog::backdrop{background:rgba(20,40,41,.55)}
 .profile-grid{display:grid;grid-template-columns:260px minmax(0,1fr);gap:1.5rem;align-items:start}
 @media(max-width:900px){.auth-grid,.profile-grid{grid-template-columns:1fr}}
 table th,table td{padding:.6rem .5rem;border-bottom:1px solid var(--line);text-align:left}
+.wrap.section{padding-left:1.5rem;padding-right:1.5rem}
+@media(max-width:640px){.wrap.section{padding-left:1rem;padding-right:1rem}}
