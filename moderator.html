@@ -1,0 +1,25 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Moderator dashboard – CareCircle</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap">
+<link rel="stylesheet" href="styles.css">
+</head>
+<body data-nav="" data-page="moderator">
+<main id="main"><div class="wrap"><div class="page-head"><h1>Moderator dashboard</h1><p class="muted">Thank you for helping keep CareCircle kind and safe.</p></div>
+<div id="moderator">
+  <div class="grid four" id="stats"></div>
+  <section class="section" aria-labelledby="qh"><div class="row"><h2 id="qh">Reported posts queue</h2><button class="btn secondary sm" id="logbtn" type="button">View moderation log</button></div>
+    <div id="mtabs" class="tag-row" role="group" aria-label="Filter reports" style="margin:1rem 0"></div>
+    <div class="card" id="logbox" hidden><h3>Moderation log</h3><ul id="loglist"></ul></div><div class="stack" id="queue"></div></section>
+  <section class="card" aria-labelledby="mh"><h2 id="mh">User management</h2><div style="overflow-x:auto"><table style="width:100%;border-collapse:collapse;min-width:560px"><caption class="sr-only">Members, roles and moderation status</caption><thead><tr style="text-align:left"><th scope="col">Member</th><th scope="col">Role</th><th scope="col">Joined</th><th scope="col">Status</th><th scope="col">Reports</th><th scope="col">Warnings</th></tr></thead><tbody id="members"></tbody></table></div>
+  <p class="small">Moderator workspace. Keep member information confidential. For immediate danger, direct members to local emergency services; this queue is not emergency monitoring.</p></section>
+</div></div></main>
+<script src="data.js"></script>
+<script src="layout.js"></script>
+<script src="pages-extra.js"></script>
+</body></html>

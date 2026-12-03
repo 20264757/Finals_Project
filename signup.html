@@ -1,0 +1,27 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Sign up – CareCircle</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap">
+<link rel="stylesheet" href="styles.css">
+</head>
+<body data-nav="" data-page="signup">
+<main id="main"><div class="wrap section"><div class="auth-grid">
+  <form class="card" id="signupform" novalidate aria-labelledby="sh"><p class="small"><strong>YOUR CIRCLE STARTS HERE</strong></p><h1 id="sh" style="font-size:2rem">Join CareCircle</h1><p class="muted">A little support can make a big difference.</p>
+    <label for="uname">Username</label><input id="uname" type="text" autocomplete="username" maxlength="24" placeholder="Choose a username" aria-describedby="uh"><p class="help" id="uh">Keep it anonymous. Avoid your full name.</p>
+    <label for="email">Email address</label><input id="email" type="text" autocomplete="email" placeholder="you@example.com">
+    <label for="pw" style="margin-top:1rem">Password</label><div class="row" style="flex-wrap:nowrap"><input id="pw" type="password" autocomplete="new-password" placeholder="Create a password" aria-describedby="ph"><button class="btn secondary sm" id="pwtoggle" type="button" aria-pressed="false" aria-label="Show or hide password">Show</button></div><p class="help" id="ph">Use at least 12 characters.</p>
+    <p><label style="font-weight:400"><input type="checkbox" id="agree" style="width:auto;min-height:0;margin-right:.5rem">I agree to the <a href="guidelines.html">community guidelines</a> and will treat others with kindness and respect.</label></p>
+    <p class="field-error" id="serr" role="alert" hidden></p>
+    <button class="btn" type="submit" style="width:100%">Create your account</button>
+    <p class="small" style="margin-top:.75rem">Your email stays private. By joining, you agree to our <a href="privacy.html">Privacy Policy</a>.</p><p style="text-align:center"><a href="login.html">Already part of the circle? Log in &rarr;</a></p></form>
+  <div class="stack"><h2>A place to be yourself. On your terms.</h2><p class="muted">You don&rsquo;t need to have the right words. Come as you are, and connect when you&rsquo;re ready.</p><ul><li>Use a username, not your real name.</li><li>Your email is never shown publicly.</li><li>No diagnosis or medical records required.</li></ul><p class="small">Prototype note: accounts are saved in this browser only.</p></div>
+</div></div></main>
+<script src="data.js"></script>
+<script src="layout.js"></script>
+<script src="pages-extra.js"></script>
+</body></html>
