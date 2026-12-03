@@ -50,7 +50,7 @@
       $('#acount').textContent = list.length + (list.length === 1 ? ' patient advocate' : ' patient advocates');
       $('#agrid').innerHTML = list.length ? list.map(function (a) {
         return '<article class="card"><div class="row" style="justify-content:space-between"><span class="avatar coral" style="width:56px;height:56px;font-size:1.1rem" aria-hidden="true">' + esc(a.name.split(' ').map(function (w) { return w[0]; }).join('')) + '</span><span class="badge advocate">Patient advocate</span></div>' +
-          '<h3 style="margin-top:.75rem">' + esc(a.name) + '</h3><p style="margin:0;color:var(--teal-dark);font-weight:600;font-size:1rem">' + esc(a.focus) + '</p><p class="small">' + esc(a.org) + '</p>' +
+          '<h3 style="margin-top:.75rem">' + esc(a.name) + '</h3><p style="margin:0;color:var(--brand-dark);font-weight:600;font-size:1rem">' + esc(a.focus) + '</p><p class="small">' + esc(a.org) + '</p>' +
           '<p class="muted">' + esc(a.blurb) + '</p><p class="small">' + esc(a.languages.join(' \u00b7 ')) + '</p>' +
           '<div class="row"><a class="btn sm" href="advocate.html?id=' + esc(a.id) + '&ask=1">Ask a question</a><a href="advocate.html?id=' + esc(a.id) + '">View profile \u2192</a></div></article>';
       }).join('') : '<p class="empty">No advocates match those filters. Try choosing All conditions or All languages.</p>';
