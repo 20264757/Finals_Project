@@ -26,7 +26,7 @@
     '<button class="btn secondary sm" id="textsize" type="button" aria-pressed="false" aria-label="Larger text"><span aria-hidden="true">A</span><strong aria-hidden="true">A</strong></button>' +
     '<span class="account-area" id="account-area">' + accountHTML() + '</span></div></div></header>';
 
-  var footer = '<footer class="site-footer"><div class="wrap"><div class="row"><div><a class="brand" href="index.html">' + logo + 'CareCircle</a><p class="small">A little understanding goes a long way.</p></div>' +
+  var footer = '<footer class="site-footer"><div class="wrap"><div class="row"><div><a class="brand" href="index.html">' + logo + 'CareCircle</a><p class="small">A safe, supportive online community for people living with rare and chronic illnesses.</p></div>' +
     '<nav aria-label="Footer"><a href="guidelines.html">Community guidelines</a><a href="privacy.html">Privacy</a><a href="accessibility.html">Accessibility</a><a href="contact.html">Contact</a></nav></div>' +
     '<hr style="border:0;border-top:1px solid var(--line);margin:1rem 0">' +
     '<p class="small">Peer support, not medical advice. If you need urgent help, contact your local emergency services.</p>' +
