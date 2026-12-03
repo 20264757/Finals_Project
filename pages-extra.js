@@ -69,7 +69,7 @@
     $('#aabout').innerHTML = a.bio.map(function (p) { return '<p>' + esc(p) + '</p>'; }).join('');
     $('#aexp').innerHTML = a.expertise.map(function (x) { return '<span class="chip">' + esc(x) + '</span>'; }).join(' ');
     $('#ashares').innerHTML = a.shares.map(function (s) { return '<li class="card" style="margin-top:.75rem"><strong>' + esc(s.t) + '</strong><br><span class="muted">' + esc(s.d) + '</span><br><span class="small">' + esc(s.k) + '</span></li>'; }).join('');
-    var mine = CC.threads().filter(function (t) { return t.author === a.name; });
+    var mine = CC.threads().filter(function (t) { return t.author === a.name && !t.anon; }); // anonymous posts stay anonymous
     var answers = mine.map(function (t) { return { t: t, text: t.body.split('\n')[0] }; });
     CC.threads().forEach(function (t) { t.replies.forEach(function (r) { if (r.author === a.name) answers.push({ t: t, text: r.body.split('\n')[0] }); }); });
     $('#aanswers').innerHTML = answers.length ? answers.slice(0, 4).map(function (x) { return '<a class="card thread-link" href="thread.html?id=' + esc(x.t.id) + '" style="margin-top:.75rem"><strong>' + esc(x.t.title) + '</strong><br><span class="muted">\u201c' + esc(x.text.slice(0, 140)) + '\u201d</span></a>'; }).join('') : '<p class="muted">No public answers yet.</p>';
@@ -118,6 +118,13 @@
   /* ---------- Log in ---------- */
   if (page === 'login') {
     pwToggle($('#pwtoggle'), $('#pw'));
+    try { var flash = sessionStorage.getItem('carecircle:flash'); if (flash) { sessionStorage.removeItem('carecircle:flash'); CC.toast(flash); } } catch (e) {}
+    $('#resetdemo').addEventListener('click', function () {
+      if (!confirm('Reset all demo forum data in this browser?')) return;
+      CC.reset();
+      try { sessionStorage.setItem('carecircle:flash', 'Demo data has been reset.'); } catch (e) {}
+      location.reload();
+    });
     $('#loginform').addEventListener('submit', function (e) {
       e.preventDefault();
       var id = $('#uid').value.trim(), pw = $('#pw').value;
@@ -184,6 +191,7 @@
       mroot.innerHTML = '<div class="card"><h2>Moderator access required</h2><p class="muted">This screen is for moderators. In this prototype the check happens in the browser, so a real site would enforce it on a server.</p><a class="btn" href="login.html?next=moderator.html">Log in as a moderator</a></div>'; return;
     }
     var filter = 'open', showLog = false;
+    var ACTIONS = { approve: 'approved (post kept, no action)', hide: 'post hidden', delete: 'post deleted', warn: 'member warned' };
     function labelCls(r) { return r === 'Medical misinformation' || r === 'Promotional content' ? 'advocate' : 'moderator'; }
     function drawMod() {
       var open = CC.reports('open'), done = CC.reports('resolved'), today = done.filter(function (r) { return r.resolved && Date.now() - r.resolved.ts < 864e5; }).length;
@@ -193,15 +201,15 @@
       var list = filter === 'open' ? open : done;
       $('#queue').innerHTML = list.length ? list.map(function (r) {
         var link = r.thread && CC.thread(r.thread) ? '<a href="thread.html?id=' + esc(r.thread) + '">View post &amp; context \u2192</a>' : '<span class="small">No linked post</span>';
-        var act = filter === 'open' ? '<span class="row"><button class="btn sm act" data-a="approve" data-id="' + esc(r.id) + '" type="button">Approve</button><button class="btn secondary sm act" data-a="hide" data-id="' + esc(r.id) + '" type="button">Hide</button><button class="btn danger sm act" data-a="delete" data-id="' + esc(r.id) + '" type="button">Delete</button><button class="btn secondary sm act" data-a="warn" data-id="' + esc(r.id) + '" type="button">Warn</button></span>' : '<span class="small">Resolved: <strong>' + esc(r.resolved.action) + '</strong> by ' + esc(r.resolved.by) + '</span>';
+        var act = filter === 'open' ? '<span class="row"><button class="btn sm act" title="Keep the post and close the report" data-a="approve" data-id="' + esc(r.id) + '" type="button">Approve</button><button class="btn secondary sm act" title="Take the post out of view while it is reviewed" data-a="hide" data-id="' + esc(r.id) + '" type="button">Hide</button><button class="btn danger sm act" title="Remove the post" data-a="delete" data-id="' + esc(r.id) + '" type="button">Delete</button><button class="btn secondary sm act" title="Add a warning to the member" data-a="warn" data-id="' + esc(r.id) + '" type="button">Warn</button></span>' : '<span class="small">Resolved: <strong>' + esc(ACTIONS[r.resolved.action] || r.resolved.action) + '</strong> by ' + esc(r.resolved.by) + '</span>';
         return '<article class="card"><div class="row"><div class="meta"><span class="avatar">' + esc(r.author.replace(/[^A-Za-z]/g, '').slice(0, 2).toUpperCase()) + '</span><div><strong>' + esc(r.author) + '</strong><br>' + esc(r.where) + '</div></div><span class="meta"><span class="badge ' + labelCls(r.reason) + '">' + esc(r.reason) + '</span> ' + r.count + (r.count === 1 ? ' report' : ' reports') + ' \u00b7 ' + CC.ago(r.ts) + '</span></div><p style="margin:.75rem 0 .25rem"><strong>\u201c' + esc(r.excerpt) + '\u201d</strong></p><p class="small">' + esc(r.detail || '') + '</p><div class="row">' + link + act + '</div></article>';
       }).join('') : '<p class="empty">' + (filter === 'open' ? 'No open reports. Thank you for helping keep CareCircle kind and safe.' : 'Nothing resolved yet.') + '</p>';
       $('#members').innerHTML = members.map(function (m) { return '<tr><th scope="row" style="text-align:left">' + esc(m.name) + '</th><td>' + (m.role === 'advocate' ? '<span class="badge advocate">Patient advocate</span>' : m.role === 'moderator' ? '<span class="badge moderator">Moderator</span>' : 'Member') + '</td><td>' + new Date(m.joined).toLocaleDateString(undefined, { day: '2-digit', month: 'short', year: 'numeric' }) + '</td><td>' + esc(m.status) + '</td><td>' + m.reports + '</td><td>' + m.warnings + '</td></tr>'; }).join('');
       $('#logbox').hidden = !showLog;
-      $('#loglist').innerHTML = CC.log().length ? CC.log().map(function (l) { return '<li>' + CC.ago(l.ts) + ': ' + esc(l.by) + ' chose <strong>' + esc(l.action) + '</strong> for a report about ' + esc(l.author) + '.</li>'; }).join('') : '<li>No moderation actions yet.</li>';
+      $('#loglist').innerHTML = CC.log().length ? CC.log().map(function (l) { return '<li>' + CC.ago(l.ts) + ': ' + esc(l.by) + ' chose <strong>' + esc(ACTIONS[l.action] || l.action) + '</strong> for a report about ' + esc(l.author) + '.</li>'; }).join('') : '<li>No moderation actions yet.</li>';
     }
     $('#mtabs').addEventListener('click', function (e) { var b = e.target.closest('button'); if (b) { filter = b.dataset.f; drawMod(); } });
-    $('#queue').addEventListener('click', function (e) { var b = e.target.closest('.act'); if (!b) return; CC.resolveReport(b.dataset.id, b.dataset.a, mod); CC.toast('Report resolved: ' + b.dataset.a + '.'); drawMod(); });
+    $('#queue').addEventListener('click', function (e) { var b = e.target.closest('.act'); if (!b) return; CC.resolveReport(b.dataset.id, b.dataset.a, mod); CC.toast('Report resolved: ' + (ACTIONS[b.dataset.a] || b.dataset.a) + '.'); drawMod(); });
     $('#logbtn').onclick = function () { showLog = !showLog; drawMod(); };
     drawMod();
   }

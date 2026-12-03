@@ -7,6 +7,7 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap">
+<script>try{var t=localStorage.getItem('carecircle:theme');if(t==="dark"||t==="light")document.documentElement.setAttribute("data-theme",t)}catch(e){}</script>
 <link rel="stylesheet" href="styles.css">
 </head>
 <body data-nav="" data-page="moderator">
@@ -15,6 +16,7 @@
   <div class="grid four" id="stats"></div>
   <section class="section" aria-labelledby="qh"><div class="row"><h2 id="qh">Reported posts queue</h2><button class="btn secondary sm" id="logbtn" type="button">View moderation log</button></div>
     <div id="mtabs" class="tag-row" role="group" aria-label="Filter reports" style="margin:1rem 0"></div>
+    <p class="small"><strong>Approve</strong> keeps the post and closes the report. <strong>Hide</strong> takes it out of view while it is reviewed. <strong>Delete</strong> removes it. <strong>Warn</strong> adds a warning to the member.</p>
     <div class="card" id="logbox" hidden><h3>Moderation log</h3><ul id="loglist"></ul></div><div class="stack" id="queue"></div></section>
   <section class="card" aria-labelledby="mh"><h2 id="mh">User management</h2><div style="overflow-x:auto"><table style="width:100%;border-collapse:collapse;min-width:560px"><caption class="sr-only">Members, roles and moderation status</caption><thead><tr style="text-align:left"><th scope="col">Member</th><th scope="col">Role</th><th scope="col">Joined</th><th scope="col">Status</th><th scope="col">Reports</th><th scope="col">Warnings</th></tr></thead><tbody id="members"></tbody></table></div>
   <p class="small">Moderator workspace. Keep member information confidential. For immediate danger, direct members to local emergency services; this queue is not emergency monitoring.</p></section>
