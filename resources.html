@@ -1,0 +1,26 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Resources – CareCircle</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap">
+<link rel="stylesheet" href="styles.css">
+</head>
+<body data-nav="resources" data-page="resources">
+<main id="main"><div class="wrap">
+  <div class="page-head"><h1>Resources</h1><p class="muted">Trusted information and practical tools, at your pace.</p><div id="rchips" class="tag-row" role="group" aria-label="Filter resources"></div></div>
+  <div class="grid" id="rgrid"></div>
+  <section class="section" aria-labelledby="dh"><h2 id="dh">Downloadable guides</h2><p class="muted">Keep a copy nearby, or take it to your next appointment.</p><div class="grid" id="guides"></div></section>
+  <section class="card" id="urgent" aria-labelledby="uh" style="background:#FDEEEA;border-color:var(--coral-dark)"><h2 id="uh" style="font-size:1.4rem">Need urgent support?</h2>
+    <p>If you or someone else is in immediate danger, contact local emergency services now. CareCircle does not provide crisis care, and moderation is not emergency monitoring.</p>
+    <div class="grid"><div><strong>United States &amp; Canada</strong><p class="small" style="color:var(--text)">Call or text 988 for suicide and crisis support.</p></div><div><strong>United Kingdom &amp; Republic of Ireland</strong><p class="small" style="color:var(--text)">Call Samaritans on 116 123 for emotional support.</p></div><div><strong>Elsewhere in the world</strong><p class="small" style="color:var(--text)"><a href="https://findahelpline.com" target="_blank" rel="noopener">Find local support at findahelpline.com<span class="sr-only"> (opens in a new tab)</span> &#8599;</a></p></div></div></section>
+  <p class="small" style="margin-top:1rem">Resources are for general information, not medical advice. External links are not an endorsement. For personal health questions, speak with your healthcare team.</p>
+</div></main>
+<dialog id="resdlg" aria-labelledby="restitle"><button class="btn secondary sm" type="button" id="resclose" aria-label="Close" style="float:right">&times;</button><h2 id="restitle"></h2><div id="resbody"></div></dialog>
+<script src="data.js"></script>
+<script src="layout.js"></script>
+<script src="pages-extra.js"></script>
+</body></html>

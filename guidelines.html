@@ -1,0 +1,43 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Guidelines &amp; Safety – CareCircle</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap">
+<link rel="stylesheet" href="styles.css">
+</head>
+<body data-nav="guidelines" data-page="guidelines">
+<main id="main"><div class="wrap">
+  <div class="page-head"><h1>Guidelines &amp; Safety</h1><p class="muted">A little care from each of us makes this a safer space for everyone.</p></div>
+  <div class="banner"><strong>A safe space, held with care.</strong> CareCircle is a moderated peer support community. You&rsquo;re welcome to share, ask, listen or simply be here. Peer support is not medical advice or a substitute for professional care.</div>
+  <div class="with-side" style="margin-top:1.5rem">
+    <section aria-labelledby="gh"><h2 id="gh">Our community guidelines</h2><ol class="stack" id="rules" style="list-style:none;padding:0"></ol></section>
+    <aside class="stack">
+      <form class="card" id="rform" novalidate aria-labelledby="rfh"><h2 id="rfh" style="font-size:1.25rem">Report a concern</h2><p class="small">Something doesn&rsquo;t feel right? Let us know. Your report is shared only with the moderation team.</p>
+        <label for="reason">What is your concern?</label><select id="reason"><option value="">Choose a reason</option><option>Medical misinformation</option><option>Promotional content</option><option>Unkind or disrespectful</option><option>Shares private information</option><option>Something else</option></select>
+        <p class="field-error" id="rerr" hidden></p>
+        <label for="link" style="margin-top:1rem">Link to the post or profile</label><input id="link" type="text" placeholder="Paste a CareCircle link">
+        <label for="rdetail" style="margin-top:1rem">Tell us a little more</label><textarea id="rdetail" style="min-height:100px"></textarea><p class="help">Please avoid including private health or contact details.</p>
+        <label for="remail">Email for follow-up (optional)</label><input id="remail" type="text" placeholder="you@example.com">
+        <button class="btn" type="submit" style="width:100%;margin-top:1rem">Submit report</button><p class="small" style="margin-top:.75rem">Reports are not monitored for emergencies. We&rsquo;ll review your concern as soon as we can.</p></form>
+      <div class="card" style="background:var(--pale)"><h3>Need help right now?</h3><p>If there is immediate danger, contact local emergency services. Please don&rsquo;t wait for a reply here.</p><p class="small">CareCircle does not provide crisis care.</p><a href="resources.html#urgent">View crisis support resources &rarr;</a></div>
+    </aside>
+  </div>
+  <section class="section" aria-labelledby="mh"><h2 id="mh">How moderation works</h2>
+    <div class="steps"><div class="card"><h3>You flag a concern</h3><p class="muted">Use Report on any post or reply, or complete the form. Reports are confidential; other members won&rsquo;t see who reported.</p></div>
+    <div class="card"><h3>We review with care</h3><p class="muted">Moderators look at the content and context against these guidelines. Posts may be hidden while we review a concern.</p></div>
+    <div class="card"><h3>We take a fair next step</h3><p class="muted">We may approve, remove content, send a warning or restrict an account.</p></div></div>
+    <p class="small" style="margin-top:1rem">Our moderators support respectful conversations; they do not diagnose or provide emergency monitoring. Questions about a moderation decision? <a href="contact.html">Contact the team</a>.</p></section>
+</div></main>
+<dialog id="reportdlg" aria-labelledby="rdtitle"><button class="btn secondary sm" type="button" id="rclose" aria-label="Close" style="float:right">&times;</button>
+  <h2 id="rdtitle">Thank you for speaking up</h2><p>Your report has been sent to our moderation team. Helping us notice concerns makes CareCircle safer for everyone.</p>
+  <div class="banner" style="display:block"><strong>What happens next?</strong><p style="margin:.5rem 0 0">We&rsquo;ll review the post against our community guidelines. Your identity won&rsquo;t be shared with the person you reported.</p><p style="margin:.5rem 0 0">You don&rsquo;t need to reply or take any further action.</p></div>
+  <p class="small" style="margin-top:1rem">Reports are not monitored for emergencies. If you or someone else is in immediate danger, contact local emergency services now.</p>
+  <button class="btn" type="button" id="rback" style="width:100%">Close</button></dialog>
+<script src="data.js"></script>
+<script src="layout.js"></script>
+<script src="pages-extra.js"></script>
+</body></html>

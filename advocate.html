@@ -1,0 +1,34 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Advocate profile – CareCircle</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap">
+<link rel="stylesheet" href="styles.css">
+</head>
+<body data-nav="advocates" data-page="advocate">
+<main id="main"><div class="wrap">
+  <div class="page-head"><p class="crumbs" id="crumb"></p>
+    <div class="card row"><div class="meta"><span class="avatar coral" style="width:72px;height:72px" aria-hidden="true">AV</span><div><span class="badge advocate">Patient advocate</span><h1 id="aname" style="font-size:2rem;margin:.25rem 0"></h1><p id="afocus" style="margin:0;color:var(--teal-dark);font-weight:600"></p><p class="small" id="aorg" style="margin:0"></p></div></div><button class="btn" id="askbtn" type="button">Ask a question</button></div></div>
+  <div class="with-side">
+    <div class="stack"><section class="card"><h2>About</h2><div id="aabout"></div><h3 style="margin-top:1rem">Areas of expertise</h3><div id="aexp"></div></section>
+      <section class="card"><h2>Resources shared</h2><p class="muted">Simple starting points. Use what feels helpful to you.</p><ul id="ashares" style="list-style:none;padding:0"></ul></section>
+      <section><h2>Recent answers</h2><div id="aanswers"></div></section></div>
+    <aside class="stack"><div class="card"><h3>A question is a good place to start</h3><p class="muted">Ask about finding support, preparing for a conversation or navigating everyday life.</p><button class="btn" id="askbtn2" type="button" style="width:100%">Ask a question</button><p class="small" style="margin-top:.75rem">Usually replies within 2&ndash;3 working days.</p><p class="small">Avoid sharing identifying or medical record details.</p></div>
+      <div class="card" style="background:var(--pale)"><h3>Support, not medical advice</h3><p class="small" style="color:var(--text)">Advocates offer peer support and practical guidance, not diagnosis or treatment. Talk with your care team about medical questions or changes in symptoms.</p></div>
+      <div class="card"><h3>Find your circle</h3><p class="muted">Connect with others who understand everyday life.</p><a class="btn secondary" href="forums.html" style="width:100%">Visit the forums</a></div></aside>
+  </div>
+</div></main>
+<dialog id="askdlg" aria-labelledby="asktitle">
+  <div id="askstep1"><h2 id="asktitle">Ask a question</h2><p class="muted">Share what you&rsquo;d like help with. Please avoid identifying or medical record details.</p>
+    <label for="askq">Your question</label><textarea id="askq" style="min-height:120px"></textarea><p class="field-error" id="askerr" hidden></p>
+    <div class="row" style="justify-content:flex-end;margin-top:1rem"><button class="btn secondary" type="button" id="askcancel">Cancel</button><button class="btn" type="button" id="asksend">Send question</button></div></div>
+  <div id="askstep2" hidden><h2>Question sent</h2><p>Thank you. An advocate will reply as soon as they can. Advocates offer support, not medical advice, and this isn&rsquo;t an emergency service.</p><button class="btn" type="button" id="askdone" style="width:100%">Close</button></div>
+</dialog>
+<script src="data.js"></script>
+<script src="layout.js"></script>
+<script src="pages-extra.js"></script>
+</body></html>
