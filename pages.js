@@ -60,7 +60,7 @@
     }
     $('#tabs').addEventListener('click', function (e) {
       var b = e.target.closest('button'); if (!b) return; tab = b.dataset.tab;
-      [].forEach.call($('#tabs').children, function (x) { x.setAttribute('aria-selected', x === b); });
+      [].forEach.call($('#tabs').children, function (x) { x.setAttribute('aria-pressed', x === b); });
       drawThreads();
     });
     drawThreads();
@@ -102,7 +102,15 @@
 
     document.addEventListener('click', function (e) {
       var h = e.target.closest('.helpful'), rp = e.target.closest('.report');
-      if (h) { CC.ensureUser().then(function (u) { if (!u) return; CC.toggleHelpful(th.id, h.dataset.id || null, u); location.reload(); }); }
+      if (h) {
+        var artId = h.closest('article').id;
+        CC.ensureUser().then(function (u) {
+          if (!u) return;
+          CC.toggleHelpful(th.id, h.dataset.id || null, u);
+          drawPosts();
+          var again = document.getElementById(artId); again = again && again.querySelector('.helpful'); if (again) again.focus();
+        });
+      }
       if (rp) { openReport(rp.dataset.id); }
     });
 
@@ -113,7 +121,12 @@
       var v = rt.value.trim();
       if (v.length < 2) { re.hidden = false; re.textContent = 'Write a few words before posting your reply.'; rt.focus(); return; }
       re.hidden = true;
-      CC.ensureUser().then(function (u) { if (!u) return; CC.addReply(th.id, u, v); rt.value = ''; location.hash = ''; location.reload(); });
+      CC.ensureUser().then(function (u) {
+        if (!u) return;
+        var rep = CC.addReply(th.id, u, v); rt.value = ''; drawPosts();
+        var el = document.getElementById(rep.id); if (el) { el.setAttribute('tabindex', '-1'); el.focus(); el.scrollIntoView({ block: 'nearest' }); }
+        CC.toast('Your reply was posted.');
+      });
     });
 
     // report

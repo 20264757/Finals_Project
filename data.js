@@ -35,6 +35,8 @@
     adv('maya-lewis', 'Maya Lewis', 'Chronic illness & support', 'Everyday Access Collective', 'Living with chronic illness', ['English', 'French'], 'Finding community, setting boundaries and building a circle of support.', ['Finding community', 'Setting boundaries', 'Everyday support'])
   ];
 
+  function advByName(n) { return ADVOCATES.filter(function (a) { return a.name === n; })[0]; }
+
   var RESOURCES = [
     { id: 'new-diagnosis', title: 'Making sense of a new diagnosis', cat: 'Understanding your condition', desc: 'A gentle starting point for finding reliable information, asking questions and taking things one day at a time.', src: 'MedlinePlus', mins: '8 min read', ext: 'https://medlineplus.gov/' },
     { id: 'fatigue', title: 'Living with fatigue', cat: 'Daily life', desc: 'Explore pacing, rest and ways to talk about the energy you have. Find what works for you, without comparison.', src: 'CareCircle resource team', mins: '6 min read',
@@ -126,8 +128,9 @@
     forum: function (id) { return db.forums.filter(function (f) { return f.id === id; })[0]; },
     threads: function (forumId) { return db.threads.filter(function (t) { return !t.hidden && (!forumId || t.forum === forumId); }); },
     thread: function (id) { return db.threads.filter(function (t) { return t.id === id; })[0]; },
-    role: function (name) { return (db.users[name] && db.users[name].role) || 'member'; },
-    roleLabel: function (name) { return (db.users[name] && db.users[name].label) || ''; },
+    /* Advocates are defined in ADVOCATES, so every one of them gets the badge even if not in db.users. */
+    role: function (name) { return (db.users[name] && db.users[name].role) || (advByName(name) ? 'advocate' : 'member'); },
+    roleLabel: function (name) { var a = advByName(name); return (db.users[name] && db.users[name].label) || (a ? 'Patient advocate, ' + a.org : ''); },
     helpCount: function (item) { return (item.helpBase || 0) + item.helpers.length; },
     session: function () { try { return localStorage.getItem(SESSION); } catch (e) { return null; } },
     signIn: function (name) {
@@ -171,7 +174,7 @@
     /* ---- accounts ---- */
     nameTaken: function (n) {
       var l = n.toLowerCase();
-      return Object.keys(db.accounts).concat(Object.keys(db.users), db.members.map(function (m) { return m.name; })).some(function (x) { return x.toLowerCase() === l; });
+      return Object.keys(db.accounts).concat(Object.keys(db.users), db.members.map(function (m) { return m.name; }), ADVOCATES.map(function (a) { return a.name; })).some(function (x) { return x.toLowerCase() === l; });
     },
     hasAccount: function (n) { return Object.keys(db.accounts).some(function (x) { return x.toLowerCase() === n.toLowerCase(); }); },
     account: function (n) { return db.accounts[n]; },
@@ -225,6 +228,7 @@
       var r = db.reports.filter(function (x) { return x.id === id; })[0]; if (!r) return;
       var th = r.thread ? CC.thread(r.thread) : null, it = th;
       if (th && r.item && r.item !== th.id) it = th.replies.filter(function (x) { return x.id === r.item; })[0] || null;
+      /* 'approve' deliberately changes nothing: the content stays and the report is closed. */
       if (action === 'hide' && it) { if (it === th) th.hidden = true; else { it.body = '[This reply is hidden while moderators review it.]'; it.helpBase = 0; it.helpers = []; } }
       if (action === 'delete' && it) { if (it === th) db.threads.splice(db.threads.indexOf(th), 1); else { it.body = '[This reply was removed by a moderator.]'; it.helpBase = 0; it.helpers = []; } }
       if (action === 'warn') { var u = db.users[r.author] = db.users[r.author] || {}; u.warnings = (u.warnings || 0) + 1; }
